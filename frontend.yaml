@@ -40,6 +40,11 @@
      dest: /usr/share/nginx/html
      remote_src: yes
 
+  - name: remove default nginx conf
+    ansible.builtin.file:
+      path: /etc/nginx/nginx.conf
+      state: absent
+
   - name: Copy nginx.conf file
     ansible.builtin.copy:
      src: nginx.conf
