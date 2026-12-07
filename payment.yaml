@@ -50,5 +50,5 @@
    - name: Start & Enable payment
      ansible.builtin.service:
       name: payment
-      state: started
+      state: restarted
       enabled: yes
