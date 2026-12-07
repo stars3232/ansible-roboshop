@@ -35,10 +35,7 @@
       chdir: /app
 
    - name: Rename shipping.jar file
-     ansible.builtin.copy:
-      src: target/shipping-1.0
-      dest: /app/shipping.jar
-      remote_src: yes
+     ansible.builtin.command: mv /app/target/shipping-1.0.jar /app/shipping.jar
 
    - name: Setup systemd service
      ansible.builtin.copy:
