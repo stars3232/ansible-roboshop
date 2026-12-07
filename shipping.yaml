@@ -69,7 +69,6 @@
      - /app/db/master-data.sql
 
    - name: restart shipping
-     
      ansible.builtin.service:
       state: restarted
       name: shipping
