@@ -7,6 +7,14 @@
       name: maven
       state: present
 
+   - name: install PyMySQL and cryptography 
+     ansible.builtin.pip:
+      name: "{{ item }}"
+      executable: pip3.9
+     loop:
+     - cryptography
+     - PyMySQL
+
    - name: Create /app directory
      ansible.builtin.file:
       path: /app
@@ -51,6 +59,11 @@
       name: shipping
       state: started
       enabled: yes
+
+   - name: Install mysql
+     ansible.builtin.package:
+      name: mysql
+      state: present
 
    - name: import data
      community.mysql.mysql_db:
